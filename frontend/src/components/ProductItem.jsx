@@ -7,7 +7,7 @@ const ProductItem = ({ id, image, name, price, category }) => {
 
   return (
     <Link
-      className="group block min-w-0 text-[#453b47]"
+      className="group block min-w-0 text-[#075f5c]"
       to={`/product/${id}`}
       aria-label={`View ${name}`}
     >
@@ -19,16 +19,16 @@ const ProductItem = ({ id, image, name, price, category }) => {
           loading="lazy"
         />
         {category && (
-          <span className="absolute left-3 top-3 rounded-full bg-[#fffaf2]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#775c80] backdrop-blur-sm">
+          <span className="absolute left-3 top-3 rounded-full bg-[#fffaf2]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#087a75] backdrop-blur-sm">
             {category}
           </span>
         )}
       </div>
       <div className="px-1 pt-3">
-        <p className="line-clamp-2 min-h-10 text-[13px] leading-5 text-[#514751] transition-colors group-hover:text-[#775c80] sm:text-sm">
+        <p className="line-clamp-2 min-h-10 text-[13px] leading-5 text-[#466563] transition-colors group-hover:text-[#087a75] sm:text-sm">
           {name}
         </p>
-        <p className="mt-1.5 text-sm font-semibold tracking-wide text-[#332a35]">
+        <p className="mt-1.5 text-sm font-semibold tracking-wide text-[#075f5c]">
           {currency}{price.toLocaleString()}
         </p>
       </div>

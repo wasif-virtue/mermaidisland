@@ -10,10 +10,10 @@ const links = [
 ];
 
 const linkClass = ({ isActive }) =>
-  `relative py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:mx-auto after:h-[2px] after:rounded-full after:bg-[#9674b8] after:transition-all ${
+  `relative py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors after:absolute after:inset-x-0 after:bottom-0 after:mx-auto after:h-[2px] after:rounded-full after:bg-[#22c3bb] after:transition-all ${
     isActive
-      ? "text-[#694b86] after:w-5"
-      : "text-[#62596b] after:w-0 hover:text-[#694b86] hover:after:w-5"
+      ? "text-[#087a75] after:w-5"
+      : "text-[#416b68] after:w-0 hover:text-[#087a75] hover:after:w-5"
   }`;
 
 const Navbar = () => {
@@ -35,7 +35,7 @@ const Navbar = () => {
           type="button"
           onClick={() => setVisible(true)}
           aria-label="Open navigation menu"
-          className="grid h-10 w-10 place-items-center rounded-full text-[#59446c] transition hover:bg-[#f6edf5] lg:hidden"
+          className="grid h-10 w-10 place-items-center rounded-full text-[#13aaa5] transition hover:bg-[#f6edf5] lg:hidden"
         >
           <img src={assets.menu_icon} className="h-4.5 w-4.5" alt="" />
         </button>
@@ -86,16 +86,16 @@ const Navbar = () => {
               <img src={assets.profile_icon} className="w-4.5" alt="" />
             </Link>
             <div className="invisible absolute right-0 top-full z-50 w-40 translate-y-2 pt-2 opacity-0 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-              <div className="rounded-2xl border border-[#eee5ed] bg-white p-2 text-sm text-[#62596b] shadow-xl shadow-[#5a43631a]">
+              <div className="rounded-2xl border border-[#eee5ed] bg-white p-2 text-sm text-[#416b68] shadow-xl shadow-[#5a43631a]">
                 <Link
                   to="/login"
-                  className="block rounded-xl px-3 py-2 hover:bg-[#fbf5fa] hover:text-[#694b86]"
+                  className="block rounded-xl px-3 py-2 hover:bg-[#effaf7] hover:text-[#087a75]"
                 >
                   My account
                 </Link>
                 <Link
                   to="/orders"
-                  className="block rounded-xl px-3 py-2 hover:bg-[#fbf5fa] hover:text-[#694b86]"
+                  className="block rounded-xl px-3 py-2 hover:bg-[#effaf7] hover:text-[#087a75]"
                 >
                   My orders
                 </Link>
@@ -108,13 +108,13 @@ const Navbar = () => {
             className="relative grid h-10 w-10 place-items-center rounded-full transition hover:bg-[#f6edf5]"
           >
             <img src={assets.cart_icon} className="w-4.75" alt="" />
-            <span className="absolute right-0.75 top-0.5 grid h-4.25 min-w-4.25 place-items-center rounded-full bg-[#9b79b9] px-1 text-[9px] font-semibold leading-none text-white">
+            <span className="absolute right-0.75 top-0.5 grid h-4.25 min-w-4.25 place-items-center rounded-full bg-[#13aaa5] px-1 text-[9px] font-semibold leading-none text-white">
               10
             </span>
           </Link>
           <Link
             to="/collection"
-            className="ml-1 hidden rounded-full bg-[#6d527f] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white shadow-sm transition hover:bg-[#573c6b] sm:inline-flex"
+            className="ml-1 hidden rounded-full bg-[#13aaa5] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white shadow-sm transition hover:bg-[#52716e] sm:inline-flex"
           >
             Shop now{" "}
             <span className="ml-2" aria-hidden="true">
@@ -144,7 +144,7 @@ const Navbar = () => {
             </button>
           </div>
           <div className="flex flex-col px-5 py-8">
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#b087ad]">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e76e9d]">
               Explore Mermaid Island
             </p>
             {links.map((link, index) => (
@@ -154,17 +154,17 @@ const Navbar = () => {
                 end={link.to === "/"}
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  `flex items-center justify-between border-b border-[#eee5ed] py-5 text-lg font-medium ${isActive ? "text-[#694b86]" : "text-[#514757]"}`
+                  `flex items-center justify-between border-b border-[#eee5ed] py-5 text-lg font-medium ${isActive ? "text-[#087a75]" : "text-[#416b68]"}`
                 }
               >
                 {link.label}
-                <span className="text-[#c6abc4]">0{index + 1}</span>
+                <span className="text-[#e76e9d]">0{index + 1}</span>
               </NavLink>
             ))}
             <Link
               to="/collection"
               onClick={closeMenu}
-              className="mt-8 flex items-center justify-center rounded-full bg-[#6d527f] px-5 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white"
+              className="mt-8 flex items-center justify-center rounded-full bg-[#13aaa5] px-5 py-4 text-xs font-semibold uppercase tracking-[0.15em] text-white"
             >
               Shop the collection <span className="ml-2">→</span>
             </Link>

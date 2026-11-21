@@ -1,6 +1,6 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import heroImage from '../assets/mermaid-island-hero.png'
+import React from "react";
+import { Link } from "react-router-dom";
+import heroImage from "../assets/mermaid-island-hero.png";
 
 const Hero = () => (
   <section className="relative isolate -mx-4 min-h-107.5 overflow-hidden bg-[#f7efe2] sm:mx-[-5vw] sm:min-h-125 md:mx-[-7vw] lg:mx-[-9vw]">
@@ -13,20 +13,28 @@ const Hero = () => (
 
     <div className="mx-auto flex min-h-107.5 max-w-360 items-center px-6 py-16 sm:min-h-125 sm:px-[7vw] lg:px-[9vw]">
       <div className="max-w-xl">
-        <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9b779a] sm:text-xs">
+        <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#13aaa5] sm:text-xs">
           Your little everyday escape
         </p>
-        <h1 className="prata-regular max-w-lg font-serif text-4xl leading-[1.08] tracking-[-0.035em] text-[#332a35] sm:text-5xl lg:text-6xl">
-          Find your own kind of <span className="text-[#80628f]">island magic.</span>
+        <h1 className="prata-regular max-w-lg font-serif text-4xl leading-[1.08] tracking-[-0.035em] text-[#075f5c] sm:text-5xl lg:text-6xl">
+          Find your own kind of{" "}
+          <span className="text-[#13aaa5]">island magic.</span>
         </h1>
-        <p className="mt-5 max-w-md text-sm leading-6 text-[#655b61] sm:text-base sm:leading-7">
-          Thoughtful little treasures to make your everyday feel a little more special.
+        <p className="mt-5 max-w-md text-sm leading-6 text-[#466563] sm:text-base sm:leading-7">
+          Thoughtful little treasures to make your everyday feel a little more
+          special.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link to="/collection" className="inline-flex items-center rounded-full bg-[#72547f] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white shadow-md shadow-[#72547f]/20 transition hover:-translate-y-0.5 hover:bg-[#5c416a]">
-            Explore the collection <span className="ml-3 text-sm" aria-hidden="true">→</span>
+          <Link
+            to="/collection"
+            className="inline-flex items-center rounded-full bg-[#13aaa5] px-6 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white shadow-md shadow-[#72547f]/20 transition hover:-translate-y-0.5 hover:bg-[#52716e]"
+          >
+            Explore the collection{" "}
+            <span className="ml-3 text-sm" aria-hidden="true">
+              →
+            </span>
           </Link>
-          <span className="rounded-full border border-[#c9a763]/60 bg-[#fffaf1]/70 px-4 py-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#826d4d]">
+          <span className="rounded-full border border-[#c9a763]/60 bg-[#fffaf1]/70 px-4 py-3 text-[10px] font-medium uppercase tracking-[0.12em] text-[#9b742b]">
             A little joy, just for you
           </span>
         </div>
@@ -37,6 +45,6 @@ const Hero = () => (
       <span className="h-px w-8 bg-white/80" /> Curated with a little magic
     </div>
   </section>
-)
+);
 
-export default Hero
+export default Hero;

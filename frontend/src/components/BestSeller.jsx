@@ -13,13 +13,13 @@ const BestSeller = () => {
       <div className="mb-8 flex items-end justify-between gap-4 sm:mb-10">
         <div>
           <Title variant="editorial" Text1="Customer favorites" Text2="BEST SELLERS" />
-          <p className="mt-3 max-w-lg text-xs leading-5 text-[#786d76] sm:text-sm sm:leading-6">
+          <p className="mt-3 max-w-lg text-xs leading-5 text-[#52716e] sm:text-sm sm:leading-6">
             The pieces our community keeps coming back for.
           </p>
         </div>
         <Link
           to="/collection"
-          className="mb-1 inline-flex shrink-0 items-center gap-2 rounded-full border border-[#e8dce6] px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#65536e] transition hover:border-[#9b79b9] hover:bg-[#fbf5fa] sm:px-5 sm:text-[10px]"
+          className="mb-1 inline-flex shrink-0 items-center gap-2 rounded-full border border-[#c9e6e0] px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#087a75] transition hover:border-[#24bfb8] hover:bg-[#effaf7] sm:px-5 sm:text-[10px]"
         >
           View all <span className="text-sm" aria-hidden="true">→</span>
         </Link>

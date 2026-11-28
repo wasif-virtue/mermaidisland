@@ -1,25 +1,53 @@
-import React from 'react'
-import { assets } from '../assets/assets'
-const OurPolicy = () => {
-  return (
-    <div className="flex flex-col sm:flex-row justify-around gap-12 sm:gap-2 text-center py-20 text-xs sm:text-sm md:text-base text-gray-700">
-      <div>
-        <img src={assets.exchange_icon} className="w-12 m-auto mb-5" alt="" />
-        <p className="font-semibold">Easy Exchange Policy</p>
-        <p className="mt-2 text-gray-500">We offer a hassle-free exchange policy for all our products, ensuring your satisfaction.</p>
-      </div>
-      <div>
-        <img src={assets.quality_icon} className="w-12 m-auto mb-5" alt="" />
-        <p className="font-semibold">7 Days Return Policy</p>
-        <p className="mt-2 text-gray-500">Returning an item is easy with our straightforward return policy, designed to make your shopping experience seamless.</p>
-      </div>
-      <div>
-        <img src={assets.support_img} className="w-12 m-auto mb-5" alt="" />
-        <p className="font-semibold">24/7 Customer Support</p>
-        <p className="mt-2 text-gray-500">Our dedicated support team is available around the clock to assist you with any questions or concerns.</p>
-      </div>
-    </div>
-  )
-}
+import React from "react";
+import { assets } from "../assets/assets";
 
-export default OurPolicy
+const policies = [
+  {
+    icon: assets.exchange_icon,
+    title: "Easy exchange",
+    description: "A simple, hassle-free way to find the right fit.",
+    accent: "bg-[#eaf8f5]",
+  },
+  {
+    icon: assets.quality_icon,
+    title: "7-day returns",
+    description: "Shop with confidence with our 7-day return policy.",
+    accent: "bg-[#fff3e2]",
+  },
+  {
+    icon: assets.support_img,
+    title: "Here to help",
+    description: "Our support team is ready whenever you need us.",
+    accent: "bg-[#fff0f5]",
+  },
+];
+
+const OurPolicy = () => (
+  <section
+    aria-label="Shopping benefits"
+    className="border-y border-[#eee8e0] py-12 sm:py-16"
+  >
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5 lg:gap-8">
+      {policies.map((policy) => (
+        <article
+          key={policy.title}
+          className="flex flex-col items-center rounded-2xl px-5 py-6 text-center sm:px-4 sm:py-7"
+        >
+          <div
+            className={`mb-4 grid h-14 w-14 place-items-center rounded-full ${policy.accent}`}
+          >
+            <img src={policy.icon} className="h-7 w-7 object-contain" alt="" />
+          </div>
+          <h2 className="text-sm font-semibold text-[#075f5c] sm:text-base">
+            {policy.title}
+          </h2>
+          <p className="mt-2 max-w-xs text-xs leading-5 text-[#58716e] sm:text-sm sm:leading-6">
+            {policy.description}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+);
+
+export default OurPolicy;

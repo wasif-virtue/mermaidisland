@@ -115,7 +115,7 @@ const Collection = () => {
       </div>
       
       {/* Right Side */}
-      <div className='flex-1'>
+      <div className='flex-1 mt-6'>
         <div className='flex justify-between text-base sm:text-2xl mb-4'>
           <Title variant="editorial" Text1="ALL" Text2="COLLECTIONS" />
           {/* Product Sort */}

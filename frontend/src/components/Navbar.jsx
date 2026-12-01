@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { assets } from "../assets/assets";
+import { ShopContext } from "../context/ShopContext";
 
 const links = [
   { label: "Home", to: "/" },
@@ -18,6 +19,8 @@ const linkClass = ({ isActive }) =>
 
 const Navbar = () => {
   const [visible, setVisible] = React.useState(false);
+
+  const {setShowSearch} = useContext(ShopContext);
 
   React.useEffect(() => {
     document.body.style.overflow = visible ? "hidden" : "";
@@ -71,6 +74,7 @@ const Navbar = () => {
 
         <div className="ml-auto flex items-center gap-1 sm:gap-2 lg:ml-0 lg:justify-self-end">
           <button
+            onClick={()=> setShowSearch(true)}
             type="button"
             aria-label="Search products"
             className="grid h-10 w-10 place-items-center rounded-full transition hover:bg-[#f6edf5]"

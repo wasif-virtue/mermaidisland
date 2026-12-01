@@ -20,7 +20,7 @@ const linkClass = ({ isActive }) =>
 const Navbar = () => {
   const [visible, setVisible] = React.useState(false);
 
-  const {setShowSearch} = useContext(ShopContext);
+  const {setShowSearch, getCartCount} = useContext(ShopContext);
 
   React.useEffect(() => {
     document.body.style.overflow = visible ? "hidden" : "";
@@ -113,7 +113,7 @@ const Navbar = () => {
           >
             <img src={assets.cart_icon} className="w-4.75" alt="" />
             <span className="absolute right-0.75 top-0.5 grid h-4.25 min-w-4.25 place-items-center rounded-full bg-[#13aaa5] px-1 text-[9px] font-semibold leading-none text-white">
-              10
+              {getCartCount()}
             </span>
           </Link>
           <Link

@@ -121,7 +121,7 @@ const Collection = () => {
       {/* Right Side */}
       <div className='flex-1 mt-6'>
         <div className='flex justify-between text-base sm:text-2xl mb-4'>
-          <Title variant="editorial" Text2="All COLLECTIONS" />
+          <Title variant="editorial" Text1={"ALL"} Text2={"COLLECTIONS"} />
           {/* Product Sort */}
           <select onChange={(e)=>setSortType(e.target.value)} className='rounded-full border border-[#dfeae6] bg-[#fffdfa] px-2 py-1 text-xs font-medium text-[#075f5c] shadow-sm outline-none transition focus:border-[#22bfb8] focus:ring-2 focus:ring-[#22bfb8]/15'>
             <option value="relavent">Sort by: Relavent</option>

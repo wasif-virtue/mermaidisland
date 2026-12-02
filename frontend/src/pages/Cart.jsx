@@ -6,7 +6,7 @@ import CartTotal from '../components/CartTotal';
 
 const Cart = () => {
 
-  const {products, currency, cartItems, updateQuantity} = useContext(ShopContext);
+  const {products, currency, cartItems, updateQuantity, navigate} = useContext(ShopContext);
 
   const [cartData, setCartData] = React.useState([]);
 
@@ -63,6 +63,9 @@ const Cart = () => {
       <div className='flex justify-end my-20'>
         <div className='w-full sm:w-112.5'>
           <CartTotal />
+          <div className='w-full text-end'>
+            <button onClick={()=>navigate('/place-order')} className='bg-[#159f99] text-white text-sm my-8 px-8 py-3'>Proceed to Checkout</button>
+          </div>
         </div>
       </div>
 

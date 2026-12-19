@@ -12,7 +12,7 @@ const BestSeller = () => {
     <section className="pb-16 pt-6 sm:pb-20 sm:pt-8">
       <div className="mb-8 flex items-end justify-between gap-4 sm:mb-10">
         <div>
-          <Title variant="editorial" Text1="Customer favorites" Text2="BEST SELLERS" />
+          <Title eyebrow="Customer favorites">Best Sellers</Title>
           <p className="mt-3 max-w-lg text-xs leading-5 text-[#52716e] sm:text-sm sm:leading-6">
             The pieces our community keeps coming back for.
           </p>

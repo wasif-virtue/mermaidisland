@@ -1,12 +1,11 @@
-import { createContext} from 'react'
-import { products} from '../assets/assets'
-import { useState } from 'react'
+import { createContext, useMemo, useState } from 'react'
+import { products } from '../assets/assets'
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 
 export const ShopContext = createContext()
 
-const ShopContextProvider = (props) =>{
+const ShopContextProvider = ({ children }) => {
 
     const currency = 'Rs.';
     const deliveryCharge = 200;
@@ -15,70 +14,53 @@ const ShopContextProvider = (props) =>{
     const [cartItems,setCartItems] = useState({});
     const navigate = useNavigate();
 
-    const addToCart = async (itemId, size) => {
+    const addToCart = (itemId, size) => {
 
         if(!size){
             toast.error('Select Product Size');
             return;
         }
 
-        let cartData = structuredClone(cartItems);
-
-        if(cartData[itemId]){
-            if(cartData[itemId][size]){
-                cartData[itemId][size] += 1;
-            }
-            else{
-                cartData[itemId][size] = 1;
-            }
-        }
-        else{
-            cartData[itemId] = {};
-            cartData[itemId][size] = 1;
-        }
-        setCartItems(cartData);
+        setCartItems((current) => ({
+            ...current,
+            [itemId]: {
+                ...current[itemId],
+                [size]: (current[itemId]?.[size] || 0) + 1,
+            },
+        }));
     }
 
     const getCartCount = () => {
-        let totalCount = 0;
-        for(const items in cartItems){
-            for(const item in cartItems[items]){
-                try{
-                    if(cartItems[items][item] > 0){
-                        totalCount += cartItems[items][item];
-                    }
-                } catch(error){
-
-                }
-            }
-        }
-        return totalCount;
+        return Object.values(cartItems).reduce((total, sizes) =>
+            total + Object.values(sizes).reduce((subtotal, quantity) => subtotal + Math.max(0, quantity || 0), 0), 0);
     }
 
-    const updateQuantity = async (itemId, size, quantity) => {
-        let cartData = structuredClone(cartItems);
-        cartData[itemId][size] = quantity;
-        setCartItems(cartData);
+    const updateQuantity = (itemId, size, quantity) => {
+        const nextQuantity = Math.max(0, Number(quantity) || 0);
+        setCartItems((current) => {
+            const itemSizes = current[itemId];
+            if (!itemSizes || !(size in itemSizes)) return current;
+
+            const updatedSizes = { ...itemSizes };
+            if (nextQuantity === 0) delete updatedSizes[size];
+
+            const updatedCart = { ...current };
+            if (Object.keys(updatedSizes).length === 0) delete updatedCart[itemId];
+            else updatedCart[itemId] = { ...updatedSizes, ...(nextQuantity > 0 ? { [size]: nextQuantity } : {}) };
+            return updatedCart;
+        });
     }
 
     const getCartAmount = () => {
-        let totalAmount = 0;
-        for(const items in cartItems){
-            let itemInfo = products.find((product) => product._id === items);
-            for(const item in cartItems[items]){
-                try{
-                    if(cartItems[items][item] > 0){
-                        totalAmount += (itemInfo.price * cartItems[items][item]); 
-                    }
-                } catch(error){
-
-                }
-            }
-        }
-        return totalAmount; 
+        return Object.entries(cartItems).reduce((total, [itemId, sizes]) => {
+            const product = products.find((entry) => entry._id === itemId);
+            if (!product) return total;
+            const itemQuantity = Object.values(sizes).reduce((subtotal, quantity) => subtotal + Math.max(0, quantity || 0), 0);
+            return total + product.price * itemQuantity;
+        }, 0);
     }
 
-    const value = {
+    const value = useMemo(() => ({
         products,
         currency,
         deliveryCharge,
@@ -92,11 +74,11 @@ const ShopContextProvider = (props) =>{
         updateQuantity,
         getCartAmount, 
         navigate
-    }
+    }), [search, showSearch, cartItems, navigate]);
 
     return (
         <ShopContext.Provider value={value}>
-            {props.children}
+            {children}
         </ShopContext.Provider>
     )
 }

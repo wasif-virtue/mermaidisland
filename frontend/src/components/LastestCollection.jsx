@@ -12,7 +12,7 @@ const LastestCollection = () => {
     <section className="py-14 sm:py-20">
       <div className="mb-8 flex items-end justify-between gap-4 sm:mb-10">
         <div>
-          <Title variant="editorial" Text1="Just arrived" Text2="LATEST COLLECTIONS" />
+          <Title eyebrow="Just arrived">Latest Collections</Title>
           <p className="mt-3 max-w-lg text-xs leading-5 text-[#52716e] sm:text-sm sm:leading-6">
             Fresh finds, chosen to bring a little extra joy to your everyday.
           </p>

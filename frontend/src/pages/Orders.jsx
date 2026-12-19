@@ -10,7 +10,7 @@ const Orders = () => {
     <div className='pt-16 border-t'>
 
       <div className='text-2xl'>
-        <Title variant="editorial" Text1={"MY"} Text2={"ORDERS"} />
+        <Title eyebrow="Your account" as="h1">My Orders</Title>
       </div>
       <div>
         {

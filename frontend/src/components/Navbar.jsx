@@ -91,18 +91,21 @@ const Navbar = () => {
             </Link>
             <div className="invisible absolute right-0 top-full z-50 w-40 translate-y-2 pt-2 opacity-0 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <div className="rounded-2xl border border-[#eee5ed] bg-white p-2 text-sm text-[#416b68] shadow-xl shadow-[#5a43631a]">
-                <Link
-                  to="/login"
+                <p
                   className="block rounded-xl px-3 py-2 hover:bg-[#effaf7] hover:text-[#087a75]"
                 >
                   My account
-                </Link>
-                <Link
-                  to="/orders"
+                </p>
+                <p
                   className="block rounded-xl px-3 py-2 hover:bg-[#effaf7] hover:text-[#087a75]"
                 >
                   My orders
-                </Link>
+                </p>
+                <p 
+                  className="block rounded-xl px-3 py-2 hover:bg-[#effaf7] hover:text-[#087a75]"
+                >
+                  Logout
+                </p>
               </div>
             </div>
           </div>

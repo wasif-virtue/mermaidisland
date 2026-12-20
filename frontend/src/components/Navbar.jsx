@@ -96,11 +96,11 @@ const Navbar = () => {
                 >
                   My account
                 </p>
-                <p
+                <Link to="/orders"
                   className="block rounded-xl px-3 py-2 hover:bg-[#effaf7] hover:text-[#087a75]"
                 >
                   My orders
-                </p>
+                </Link>
                 <p 
                   className="block rounded-xl px-3 py-2 hover:bg-[#effaf7] hover:text-[#087a75]"
                 >

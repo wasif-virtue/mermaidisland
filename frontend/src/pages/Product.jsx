@@ -11,19 +11,14 @@ const Product = () => {
   const [productData, setProductData] = useState(false);
   const [image, setImage] = useState('');
   const [size, setSize] = useState('');
-
-  const fetchProductData = async () => {
-    products.map((item)=>{
-      if(item._id === productId){
-        setProductData(item)
-        setImage(item.image[0])
-        return null;
-      }
-    })
-  }
+  const [color, setColor] = useState('');
 
   useEffect(()=>{
-    fetchProductData();
+    const product = products.find((item) => item._id === productId);
+    setProductData(product ?? null);
+    setImage(product?.image[0] ?? '');
+    setSize('');
+    setColor('');
   },[productId, products])
 
   return productData ? (
@@ -60,7 +55,7 @@ const Product = () => {
             <p className='mt-5 text-3xl font-medium '>{currency}{productData.price}</p>
             <p className='mt-5 text-gray-500 md:w-4/5 '>{productData.description}</p>
             <div className='flex flex-col gap-4 my-8 '>
-              <p>Select Size</p>
+              <p className="text-sm font-medium text-[#075f5c]">Select size</p>
               <div className='flex gap-2'>
                 {
                   productData.sizes.map((item, index) => {
@@ -69,7 +64,27 @@ const Product = () => {
                 }
               </div>
             </div>
-            <button onClick={()=> addToCart(productData._id, size)} className='bg-[#159f99] text-white px-8 py-3 text-sm active:bg-[#087a75] '>ADD TO CART</button>
+            <fieldset className="mb-8">
+              <legend className="mb-3 text-sm font-medium text-[#075f5c]">Select colour</legend>
+              <div className="flex flex-wrap gap-3">
+                {productData.colors.map((option) => (
+                  <button
+                    key={option.name}
+                    type="button"
+                    onClick={() => setColor(option.name)}
+                    aria-label={option.name}
+                    aria-pressed={color === option.name}
+                    title={option.name}
+                    className={`grid h-9 w-9 place-items-center rounded-full transition ${color === option.name ? 'ring-2 ring-[#087a75] ring-offset-2' : 'ring-1 ring-black/10 hover:ring-[#087a75]'}`}
+                    style={{ backgroundColor: option.hex }}
+                  >
+                    {color === option.name && <span className="text-sm font-bold text-white drop-shadow" aria-hidden="true">✓</span>}
+                  </button>
+                ))}
+                <span className="self-center text-sm text-[#52716e]">{color || 'Choose a colour'}</span>
+              </div>
+            </fieldset>
+            <button onClick={()=> addToCart(productData._id, size, color)} className='bg-[#159f99] text-white px-8 py-3 text-sm active:bg-[#087a75] '>ADD TO CART</button>
             <hr className='mt-8 sm:w-4/5 ' />
             <div className='text-sm text-gray-500 mt-5 flex flex-col gap-1'>
                 <p>100% Original product.</p>

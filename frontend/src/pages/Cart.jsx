@@ -13,16 +13,12 @@ const Cart = () => {
   useEffect(() => {
 
     const tempData = [];
-    for(const items in cartItems){
-      for(const item in cartItems[items]){
-        if(cartItems[items][item] > 0){
-          tempData.push({
-            _id: items,
-            size: item,
-            quantity: cartItems[items][item],
-          })
+    for (const [itemId, sizes] of Object.entries(cartItems)) {
+      for (const [size, colors] of Object.entries(sizes)) {
+        for (const [color, quantity] of Object.entries(colors)) {
+          if (quantity > 0) tempData.push({ _id: itemId, size, color, quantity });
         }
-      } 
+      }
     }
     setCartData(tempData);
     
@@ -45,14 +41,18 @@ const Cart = () => {
                   <img src={productData.image[0 ]} alt={productData.name} className='w-16 sm:w-20' />
                   <div>
                     <p className='text-xs sm:text-lg font-medium '>{productData.name}</p>
-                    <div className='flex items-center gap-5 mt-2'>
+                    <div className='mt-2 flex flex-wrap items-center gap-3 text-sm'>
                       <p>{currency}{productData.price}</p>
                       <p className='px-2 sm:px-3 sm:py-1 border border-gray-300 bg-slate-50'>{item.size}</p>
+                      <p className='flex items-center gap-2 rounded-full border border-[#e8e4e1] px-2.5 py-1'>
+                        <span className='h-3 w-3 rounded-full ring-1 ring-black/10' style={{ backgroundColor: productData.colors.find((option) => option.name === item.color)?.hex }} aria-hidden="true" />
+                        {item.color}
+                      </p>
                     </div>
                   </div>
                 </div>
-                <input className='border max-w-10 sm:max-w-20 px-1 sm:px-2 py-1' type="number" min={1} defaultValue={item.quantity} onChange={(e) => e.target.value === '' || e.target.value === '0' ? null : updateQuantity(item._id, item.size, Number(e.target.value))} /> 
-                <img onClick={() => updateQuantity(item._id, item.size, 0)} className='w-4 mr-4 sm:w-5 cursor-pointer' src={assets.bin_icon} alt="" />
+                <input className='border max-w-10 sm:max-w-20 px-1 sm:px-2 py-1' type="number" min={1} defaultValue={item.quantity} onChange={(e) => e.target.value === '' || e.target.value === '0' ? null : updateQuantity(item._id, item.size, item.color, Number(e.target.value))} />
+                <img onClick={() => updateQuantity(item._id, item.size, item.color, 0)} className='w-4 mr-4 sm:w-5 cursor-pointer' src={assets.bin_icon} alt="Remove item" />
               </div>
             )
 

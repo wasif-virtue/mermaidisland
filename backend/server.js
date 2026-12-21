@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
 import 'dotenv/config' 
+import connectDB from './config/mongodb.js'
 
 //App Config
 const app = express()
@@ -15,7 +16,16 @@ app.get('/',(req,res)=>{
     res.send('API Working')
 })
 
-app.listen(port, ()=>{
-    console.log('Server Started on PORT : ' + port);
-    
-})
+const startServer = async () => {
+    try {
+        await connectDB();
+        app.listen(port, () => {
+            console.log('Server Started on PORT : ' + port);
+        });
+    } catch (error) {
+        console.error(`Backend startup failed: ${error.message}`);
+        process.exitCode = 1;
+    }
+};
+
+startServer();

@@ -95,6 +95,27 @@ export const assets = {
     cross_icon
 }
 
+const colorPalettes = {
+    Women: [
+        { name: "Blush Pink", hex: "#d991a8" },
+        { name: "Lavender", hex: "#aa91c3" },
+        { name: "Sage", hex: "#9eaa91" },
+        { name: "Cream", hex: "#eadfc9" },
+    ],
+    Men: [
+        { name: "Navy", hex: "#344c68" },
+        { name: "Charcoal", hex: "#4b4b4b" },
+        { name: "Sage", hex: "#87977f" },
+        { name: "Sand", hex: "#c9b89b" },
+    ],
+    Kids: [
+        { name: "Coral", hex: "#ee927f" },
+        { name: "Sky Blue", hex: "#83b6d2" },
+        { name: "Lilac", hex: "#b79cc9" },
+        { name: "Mint", hex: "#8ec7ad" },
+    ],
+};
+
 export const products = [
     {
         _id: "aaaaa",
@@ -720,4 +741,12 @@ export const products = [
         bestseller: false
     }
 
-]
+].map((product, index) => {
+    const palette = colorPalettes[product.category] ?? colorPalettes.Women;
+    const start = index % palette.length;
+
+    return {
+        ...product,
+        colors: Array.from({ length: 3 }, (_, colorIndex) => palette[(start + colorIndex) % palette.length]),
+    };
+})

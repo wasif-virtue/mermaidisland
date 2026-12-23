@@ -18,7 +18,7 @@ const connectDB = async () => {
         console.log('DB Connected');
     });
 
-    await mongoose.connect(`${mongoUri}/e-commerce`);
+    await mongoose.connect(mongoUri, { dbName: 'e-commerce' });
 };
 
 export default connectDB;

@@ -8,7 +8,13 @@ const productSchema = new mongoose.Schema({
   category: { type: String, required: true },
   subCategory: { type: String, required: true },
   sizes: { type: Array, required: true },
-  colors: { type: Array, required: true },
+  colors: {
+    type: [new mongoose.Schema({
+      name: { type: String, required: true },
+      hex: { type: String, required: true },
+    }, { _id: false })],
+    required: true,
+  },
   bestseller: { type: Boolean },
   date: { type: Number, required: true },
 });

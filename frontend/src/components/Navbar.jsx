@@ -20,7 +20,14 @@ const linkClass = ({ isActive }) =>
 const Navbar = () => {
   const [visible, setVisible] = React.useState(false);
 
-  const {setShowSearch, getCartCount} = useContext(ShopContext);
+  const {setShowSearch, getCartCount, navigate, token, setToken, setCartItems} = useContext(ShopContext);
+
+  const logout = () => {
+    navigate('/login')
+    localStorage.removeItem('token')
+    setToken('')
+    setCartItems({})
+  }
 
   React.useEffect(() => {
     document.body.style.overflow = visible ? "hidden" : "";
@@ -82,13 +89,13 @@ const Navbar = () => {
             <img src={assets.search_icon} className="w-4.5" alt="" />
           </button>
           <div className="group relative">
-            <Link
-              to="/login"
-              aria-label="My account"
+            <div
               className="grid h-10 w-10 place-items-center rounded-full transition hover:bg-[#f6edf5]"
             >
-              <img src={assets.profile_icon} className="w-4.5" alt="" />
-            </Link>
+              <img onClick={()=> token ? null : navigate('/login')} src={assets.profile_icon} className="w-4.5" alt="" />
+            </div>
+            {/* Dropdown Menu */}
+            {token && 
             <div className="invisible absolute right-0 top-full z-50 w-40 translate-y-2 pt-2 opacity-0 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <div className="rounded-2xl border border-[#eee5ed] bg-white p-2 text-sm text-[#416b68] shadow-xl shadow-[#5a43631a]">
                 <p
@@ -96,18 +103,18 @@ const Navbar = () => {
                 >
                   My account
                 </p>
-                <Link to="/orders"
+                <p onClick={()=> navigate('/orders')}
                   className="block rounded-xl px-3 py-2 hover:bg-[#effaf7] hover:text-[#087a75]"
                 >
                   My orders
-                </Link>
-                <p 
+                </p>
+                <p onClick={logout}
                   className="block rounded-xl px-3 py-2 hover:bg-[#effaf7] hover:text-[#087a75]"
                 >
                   Logout
                 </p>
               </div>
-            </div>
+            </div>}
           </div>
           <Link
             to="/cart"

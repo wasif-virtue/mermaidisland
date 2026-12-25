@@ -114,7 +114,7 @@ const ShopContextProvider = ({ children }) => {
         getCartAmount, 
         navigate,
         backendUrl
-    }), [search, showSearch, cartItems, navigate]);
+    }), [products, search, showSearch, cartItems, navigate]);
 
     return (
         <ShopContext.Provider value={value}>

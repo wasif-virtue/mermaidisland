@@ -187,6 +187,7 @@ const ShopContextProvider = ({ children }) => {
         getCartCount,
         updateQuantity,
         getCartAmount, 
+        setCartItems,
         navigate,
         backendUrl,
         setToken,

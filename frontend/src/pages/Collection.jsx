@@ -68,7 +68,7 @@ const Collection = () => {
 
   React.useEffect(() => {
     applyFilters();
-  },[category, subCategory, search, showSearch])
+  },[category, subCategory, search, showSearch, products])
 
   React.useEffect(() => {
     sortProducts();

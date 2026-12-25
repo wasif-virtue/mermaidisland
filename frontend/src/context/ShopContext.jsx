@@ -12,7 +12,8 @@ const ShopContextProvider = ({ children }) => {
     const backendUrl = import.meta.env.VITE_BACKEND_URL 
     const [search,setSearch] = useState('');
     const [showSearch,setShowSearch] = useState(false);
-    const [products, setProducts] = useState([])
+    const [products, setProducts] = useState([]);
+    const [token, setToken] = useState('');
     const [cartItems,setCartItems] = useState({});
     const navigate = useNavigate();
 
@@ -99,6 +100,12 @@ const ShopContextProvider = ({ children }) => {
         getProductsData()
     },[])
 
+    useEffect(()=>{
+        if (!token && localStorage.getItem('token')) {
+            setToken(localStorage.getItem('token'))
+        }
+    },[])
+
     const value = useMemo(() => ({
         products,
         currency,
@@ -113,7 +120,9 @@ const ShopContextProvider = ({ children }) => {
         updateQuantity,
         getCartAmount, 
         navigate,
-        backendUrl
+        backendUrl,
+        setToken,
+         token
     }), [products, search, showSearch, cartItems, navigate]);
 
     return (

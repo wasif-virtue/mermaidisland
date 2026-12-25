@@ -11,18 +11,19 @@ const Cart = () => {
   const [cartData, setCartData] = React.useState([]);
 
   useEffect(() => {
-
-    const tempData = [];
-    for (const [itemId, sizes] of Object.entries(cartItems)) {
-      for (const [size, colors] of Object.entries(sizes)) {
-        for (const [color, quantity] of Object.entries(colors)) {
-          if (quantity > 0) tempData.push({ _id: itemId, size, color, quantity });
+    if (products.length > 0) {
+      const tempData = [];
+      for (const [itemId, sizes] of Object.entries(cartItems)) {
+        for (const [size, colors] of Object.entries(sizes)) {
+          for (const [color, quantity] of Object.entries(colors)) {
+            if (quantity > 0) tempData.push({ _id: itemId, size, color, quantity });
+          }
         }
       }
-    }
     setCartData(tempData);
+    }
     
-  },[cartItems])
+  },[cartItems,products])
 
   return (
     <div className='border-t pt-14'>
@@ -38,7 +39,7 @@ const Cart = () => {
             return (
               <div key={index} className='py-4 border-t border-b text-gray-700 grid grid-cols-[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] items-center gap-4 '>
                 <div className='flex items-start gap-6'>
-                  <img src={productData.image[0 ]} alt={productData.name} className='w-16 sm:w-20' />
+                  <img src={productData.image[0]} alt={productData.name} className='w-16 sm:w-20' />
                   <div>
                     <p className='text-xs sm:text-lg font-medium '>{productData.name}</p>
                     <div className='mt-2 flex flex-wrap items-center gap-3 text-sm'>

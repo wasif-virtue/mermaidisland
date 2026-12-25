@@ -17,7 +17,7 @@ const ShopContextProvider = ({ children }) => {
     const [cartItems,setCartItems] = useState({});
     const navigate = useNavigate();
 
-    const addToCart = (itemId, size, color) => {
+    const addToCart = async (itemId, size, color) => {
 
         if(!size){
             toast.error('Select Product Size');
@@ -38,6 +38,35 @@ const ShopContextProvider = ({ children }) => {
                 },
             },
         }));
+
+        if (token) {
+            try {
+                const { data } = await axios.post(
+                    backendUrl + '/api/cart/add',
+                    { itemId, size, color },
+                    { headers: { token } }
+                );
+                if (!data.success) throw new Error(data.message || 'Could not save cart');
+
+            } catch (error) {
+                setCartItems((current) => {
+                    const colors = { ...current[itemId]?.[size] };
+                    if (!colors[color]) return current;
+                    if (colors[color] === 1) delete colors[color];
+                    else colors[color] -= 1;
+
+                    const sizes = { ...current[itemId] };
+                    if (Object.keys(colors).length) sizes[size] = colors;
+                    else delete sizes[size];
+
+                    const cart = { ...current };
+                    if (Object.keys(sizes).length) cart[itemId] = sizes;
+                    else delete cart[itemId];
+                    return cart;
+                });
+                toast.error(error.response?.data?.message || error.message || 'Could not save cart');
+            }
+        }
     }
 
     const getCartCount = () => {
@@ -46,8 +75,11 @@ const ShopContextProvider = ({ children }) => {
                 sizeTotal + Object.values(colors).reduce((colorTotal, quantity) => colorTotal + Math.max(0, quantity || 0), 0), 0), 0);
     }
 
-    const updateQuantity = (itemId, size, color, quantity) => {
+    const updateQuantity = async (itemId, size, color, quantity) => {
         const nextQuantity = Math.max(0, Number(quantity) || 0);
+        const previousQuantity = cartItems[itemId]?.[size]?.[color] || 0;
+        if (!previousQuantity || nextQuantity === previousQuantity) return;
+
         setCartItems((current) => {
             const itemSizes = current[itemId];
             const itemColors = itemSizes?.[size];
@@ -66,6 +98,29 @@ const ShopContextProvider = ({ children }) => {
             else updatedCart[itemId] = updatedSizes;
             return updatedCart;
         });
+
+        if (token) {
+            try {
+                const { data } = await axios.post(
+                    backendUrl + '/api/cart/update',
+                    { itemId, size, color, quantity: nextQuantity },
+                    { headers: { token } }
+                );
+                if (!data.success) throw new Error(data.message || 'Could not update cart');
+            } catch (error) {
+                setCartItems((current) => {
+                    if ((current[itemId]?.[size]?.[color] || 0) !== nextQuantity) return current;
+                    return {
+                        ...current,
+                        [itemId]: {
+                            ...current[itemId],
+                            [size]: { ...current[itemId]?.[size], [color]: previousQuantity },
+                        },
+                    };
+                });
+                toast.error(error.response?.data?.message || error.message || 'Could not update cart');
+            }
+        }
     }
 
     const getCartAmount = () => {
@@ -96,6 +151,18 @@ const ShopContextProvider = ({ children }) => {
         }
     }
 
+    const getUserCart = async (token) => {
+        try {
+            const response = await axios.post(backendUrl + '/api/cart/get',{},{headers: {token}})
+            if (response.data.success) {
+                setCartItems(response.data.cartData)
+            }
+        } catch (error) {
+            console.log(error);
+            toast.error(error.message)
+        }
+    }
+
     useEffect(()=>{
         getProductsData()
     },[])
@@ -103,6 +170,7 @@ const ShopContextProvider = ({ children }) => {
     useEffect(()=>{
         if (!token && localStorage.getItem('token')) {
             setToken(localStorage.getItem('token'))
+            getUserCart(localStorage.getItem('token'))
         }
     },[])
 
@@ -123,7 +191,7 @@ const ShopContextProvider = ({ children }) => {
         backendUrl,
         setToken,
          token
-    }), [products, search, showSearch, cartItems, navigate]);
+    }), [products, search, showSearch, cartItems, token, navigate]);
 
     return (
         <ShopContext.Provider value={value}>

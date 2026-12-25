@@ -48,7 +48,7 @@ const Login = () => {
     if (token) {
       navigate('/')
     }
-  },[token])
+  },[token, navigate])
 
   return (
     <form onSubmit={onSubmitHandler} className='flex flex-col items-center w-[90%] sm:max-w-96 m-auto mt-14 gap-4 text-gray-800 '>
@@ -68,7 +68,7 @@ const Login = () => {
           : <p onClick={()=>setCurrentState('Login')} className='cursor-pointer'>Login Here</p>
         }
       </div>
-      <button className='bg-[#159f99] text-white font-light px-8 py-2 mt-4 '>{currentState === 'Login'? 'Sign In': 'Sign Up'}</button>
+      <button className='bg-[#159f99] cursor-pointer text-white font-light px-8 py-2 mt-4 '>{currentState === 'Login'? 'Sign In': 'Sign Up'}</button>
     </form>
   )
 }

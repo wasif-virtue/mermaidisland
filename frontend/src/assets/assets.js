@@ -95,30 +95,15 @@ export const assets = {
     cross_icon
 }
 
-const colorPalettes = {
-    Women: [
-        { name: "Blush Pink", hex: "#d991a8" },
-        { name: "Lavender", hex: "#aa91c3" },
-        { name: "Sage", hex: "#9eaa91" },
-        { name: "Cream", hex: "#eadfc9" },
-    ],
-    Men: [
-        { name: "Navy", hex: "#344c68" },
-        { name: "Charcoal", hex: "#4b4b4b" },
-        { name: "Sage", hex: "#87977f" },
-        { name: "Sand", hex: "#c9b89b" },
-    ],
-    Kids: [
-        { name: "Coral", hex: "#ee927f" },
-        { name: "Sky Blue", hex: "#83b6d2" },
-        { name: "Lilac", hex: "#b79cc9" },
-        { name: "Mint", hex: "#8ec7ad" },
-    ],
-};
 
 export const products = [
     {
         _id: "aaaaa",
+        colors: [
+            { name: "Blush Pink", hex: "#d991a8" },
+            { name: "Lavender", hex: "#aa91c3" },
+            { name: "Sage", hex: "#9eaa91" },
+        ],
         name: "Women Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 100,
@@ -131,6 +116,11 @@ export const products = [
     },
     {
         _id: "aaaab",
+        colors: [
+            { name: "Charcoal", hex: "#4b4b4b" },
+            { name: "Sage", hex: "#87977f" },
+            { name: "Sand", hex: "#c9b89b" },
+        ],
         name: "Men Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 200,
@@ -143,6 +133,11 @@ export const products = [
     },
     {
         _id: "aaaac",
+        colors: [
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+            { name: "Coral", hex: "#ee927f" },
+        ],
         name: "Girls Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 220,
@@ -155,6 +150,11 @@ export const products = [
     },
     {
         _id: "aaaad",
+        colors: [
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+        ],
         name: "Men Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 110,
@@ -167,6 +167,11 @@ export const products = [
     },
     {
         _id: "aaaae",
+        colors: [
+            { name: "Blush Pink", hex: "#d991a8" },
+            { name: "Lavender", hex: "#aa91c3" },
+            { name: "Sage", hex: "#9eaa91" },
+        ],
         name: "Women Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 130,
@@ -179,6 +184,11 @@ export const products = [
     },
     {
         _id: "aaaaf",
+        colors: [
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+        ],
         name: "Girls Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 140,
@@ -191,6 +201,11 @@ export const products = [
     },
     {
         _id: "aaaag",
+        colors: [
+            { name: "Sage", hex: "#87977f" },
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+        ],
         name: "Men Tapered Fit Flat-Front Trousers",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 190,
@@ -203,6 +218,11 @@ export const products = [
     },
     {
         _id: "aaaah",
+        colors: [
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+        ],
         name: "Men Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 140,
@@ -215,6 +235,11 @@ export const products = [
     },
     {
         _id: "aaaai",
+        colors: [
+            { name: "Coral", hex: "#ee927f" },
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+        ],
         name: "Girls Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 100,
@@ -227,6 +252,11 @@ export const products = [
     },
     {
         _id: "aaaaj",
+        colors: [
+            { name: "Charcoal", hex: "#4b4b4b" },
+            { name: "Sage", hex: "#87977f" },
+            { name: "Sand", hex: "#c9b89b" },
+        ],
         name: "Men Tapered Fit Flat-Front Trousers",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 110,
@@ -239,6 +269,11 @@ export const products = [
     },
     {
         _id: "aaaak",
+        colors: [
+            { name: "Sage", hex: "#87977f" },
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+        ],
         name: "Men Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 120,
@@ -251,6 +286,11 @@ export const products = [
     },
     {
         _id: "aaaal",
+        colors: [
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+        ],
         name: "Men Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 150,
@@ -263,6 +303,11 @@ export const products = [
     },
     {
         _id: "aaaam",
+        colors: [
+            { name: "Blush Pink", hex: "#d991a8" },
+            { name: "Lavender", hex: "#aa91c3" },
+            { name: "Sage", hex: "#9eaa91" },
+        ],
         name: "Women Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 130,
@@ -275,6 +320,11 @@ export const products = [
     },
     {
         _id: "aaaan",
+        colors: [
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+        ],
         name: "Boy Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 160,
@@ -287,6 +337,11 @@ export const products = [
     },
     {
         _id: "aaaao",
+        colors: [
+            { name: "Sage", hex: "#87977f" },
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+        ],
         name: "Men Tapered Fit Flat-Front Trousers",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 140,
@@ -299,6 +354,11 @@ export const products = [
     },
     {
         _id: "aaaap",
+        colors: [
+            { name: "Mint", hex: "#8ec7ad" },
+            { name: "Coral", hex: "#ee927f" },
+            { name: "Sky Blue", hex: "#83b6d2" },
+        ],
         name: "Girls Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 170,
@@ -311,6 +371,11 @@ export const products = [
     },
     {
         _id: "aaaaq",
+        colors: [
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+            { name: "Sage", hex: "#87977f" },
+        ],
         name: "Men Tapered Fit Flat-Front Trousers",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 150,
@@ -323,6 +388,11 @@ export const products = [
     },
     {
         _id: "aaaar",
+        colors: [
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+        ],
         name: "Boy Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 180,
@@ -335,6 +405,11 @@ export const products = [
     },
     {
         _id: "aaaas",
+        colors: [
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+            { name: "Coral", hex: "#ee927f" },
+        ],
         name: "Boy Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 160,
@@ -347,6 +422,11 @@ export const products = [
     },
     {
         _id: "aaaat",
+        colors: [
+            { name: "Cream", hex: "#eadfc9" },
+            { name: "Blush Pink", hex: "#d991a8" },
+            { name: "Lavender", hex: "#aa91c3" },
+        ],
         name: "Women Palazzo Pants with Waist Belt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 190,
@@ -359,6 +439,11 @@ export const products = [
     },
     {
         _id: "aaaau",
+        colors: [
+            { name: "Blush Pink", hex: "#d991a8" },
+            { name: "Lavender", hex: "#aa91c3" },
+            { name: "Sage", hex: "#9eaa91" },
+        ],
         name: "Women Zip-Front Relaxed Fit Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 170,
@@ -371,6 +456,11 @@ export const products = [
     },
     {
         _id: "aaaav",
+        colors: [
+            { name: "Lavender", hex: "#aa91c3" },
+            { name: "Sage", hex: "#9eaa91" },
+            { name: "Cream", hex: "#eadfc9" },
+        ],
         name: "Women Palazzo Pants with Waist Belt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 200,
@@ -383,6 +473,11 @@ export const products = [
     },
     {
         _id: "aaaaw",
+        colors: [
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+            { name: "Coral", hex: "#ee927f" },
+        ],
         name: "Boy Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 180,
@@ -395,6 +490,11 @@ export const products = [
     },
     {
         _id: "aaaax",
+        colors: [
+            { name: "Mint", hex: "#8ec7ad" },
+            { name: "Coral", hex: "#ee927f" },
+            { name: "Sky Blue", hex: "#83b6d2" },
+        ],
         name: "Boy Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 210,
@@ -407,6 +507,11 @@ export const products = [
     },
     {
         _id: "aaaay",
+        colors: [
+            { name: "Coral", hex: "#ee927f" },
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+        ],
         name: "Girls Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 190,
@@ -419,6 +524,11 @@ export const products = [
     },
     {
         _id: "aaaaz",
+        colors: [
+            { name: "Lavender", hex: "#aa91c3" },
+            { name: "Sage", hex: "#9eaa91" },
+            { name: "Cream", hex: "#eadfc9" },
+        ],
         name: "Women Zip-Front Relaxed Fit Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 220,
@@ -431,6 +541,11 @@ export const products = [
     },
     {
         _id: "aaaba",
+        colors: [
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+            { name: "Coral", hex: "#ee927f" },
+        ],
         name: "Girls Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 200,
@@ -443,6 +558,11 @@ export const products = [
     },
     {
         _id: "aaabb",
+        colors: [
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+        ],
         name: "Men Slim Fit Relaxed Denim Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 230,
@@ -455,6 +575,11 @@ export const products = [
     },
     {
         _id: "aaabc",
+        colors: [
+            { name: "Blush Pink", hex: "#d991a8" },
+            { name: "Lavender", hex: "#aa91c3" },
+            { name: "Sage", hex: "#9eaa91" },
+        ],
         name: "Women Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 210,
@@ -467,6 +592,11 @@ export const products = [
     },
     {
         _id: "aaabd",
+        colors: [
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+        ],
         name: "Girls Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 240,
@@ -479,6 +609,11 @@ export const products = [
     },
     {
         _id: "aaabe",
+        colors: [
+            { name: "Sage", hex: "#87977f" },
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+        ],
         name: "Men Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 220,
@@ -491,6 +626,11 @@ export const products = [
     },
     {
         _id: "aaabf",
+        colors: [
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+        ],
         name: "Men Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 250,
@@ -503,6 +643,11 @@ export const products = [
     },
     {
         _id: "aaabg",
+        colors: [
+            { name: "Coral", hex: "#ee927f" },
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+        ],
         name: "Girls Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 230,
@@ -515,6 +660,11 @@ export const products = [
     },
     {
         _id: "aaabh",
+        colors: [
+            { name: "Lavender", hex: "#aa91c3" },
+            { name: "Sage", hex: "#9eaa91" },
+            { name: "Cream", hex: "#eadfc9" },
+        ],
         name: "Women Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 260,
@@ -527,6 +677,11 @@ export const products = [
     },
     {
         _id: "aaabi",
+        colors: [
+            { name: "Sage", hex: "#9eaa91" },
+            { name: "Cream", hex: "#eadfc9" },
+            { name: "Blush Pink", hex: "#d991a8" },
+        ],
         name: "Women Zip-Front Relaxed Fit Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 240,
@@ -539,6 +694,11 @@ export const products = [
     },
     {
         _id: "aaabj",
+        colors: [
+            { name: "Cream", hex: "#eadfc9" },
+            { name: "Blush Pink", hex: "#d991a8" },
+            { name: "Lavender", hex: "#aa91c3" },
+        ],
         name: "Women Zip-Front Relaxed Fit Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 270,
@@ -551,6 +711,11 @@ export const products = [
     },
     {
         _id: "aaabk",
+        colors: [
+            { name: "Blush Pink", hex: "#d991a8" },
+            { name: "Lavender", hex: "#aa91c3" },
+            { name: "Sage", hex: "#9eaa91" },
+        ],
         name: "Women Round Neck Cotton Top",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 250,
@@ -563,6 +728,11 @@ export const products = [
     },
     {
         _id: "aaabl",
+        colors: [
+            { name: "Charcoal", hex: "#4b4b4b" },
+            { name: "Sage", hex: "#87977f" },
+            { name: "Sand", hex: "#c9b89b" },
+        ],
         name: "Men Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 280,
@@ -575,6 +745,11 @@ export const products = [
     },
     {
         _id: "aaabm",
+        colors: [
+            { name: "Sage", hex: "#87977f" },
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+        ],
         name: "Men Printed Plain Cotton Shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 260,
@@ -587,6 +762,11 @@ export const products = [
     },
     {
         _id: "aaabn",
+        colors: [
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+        ],
         name: "Men Slim Fit Relaxed Denim Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 290,
@@ -599,6 +779,11 @@ export const products = [
     },
     {
         _id: "aaabo",
+        colors: [
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+            { name: "Sage", hex: "#87977f" },
+        ],
         name: "Men Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 270,
@@ -611,6 +796,11 @@ export const products = [
     },
     {
         _id: "aaabp",
+        colors: [
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+        ],
         name: "Boy Round Neck Pure Cotton T-shirt",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 300,
@@ -623,6 +813,11 @@ export const products = [
     },
     {
         _id: "aaabq",
+        colors: [
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+            { name: "Coral", hex: "#ee927f" },
+        ],
         name: "Kid Tapered Slim Fit Trouser",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 280,
@@ -635,6 +830,11 @@ export const products = [
     },
     {
         _id: "aaabr",
+        colors: [
+            { name: "Cream", hex: "#eadfc9" },
+            { name: "Blush Pink", hex: "#d991a8" },
+            { name: "Lavender", hex: "#aa91c3" },
+        ],
         name: "Women Zip-Front Relaxed Fit Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 310,
@@ -647,6 +847,11 @@ export const products = [
     },
     {
         _id: "aaabs",
+        colors: [
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+            { name: "Sage", hex: "#87977f" },
+        ],
         name: "Men Slim Fit Relaxed Denim Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 290,
@@ -659,6 +864,11 @@ export const products = [
     },
     {
         _id: "aaabt",
+        colors: [
+            { name: "Charcoal", hex: "#4b4b4b" },
+            { name: "Sage", hex: "#87977f" },
+            { name: "Sand", hex: "#c9b89b" },
+        ],
         name: "Men Slim Fit Relaxed Denim Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 320,
@@ -671,6 +881,11 @@ export const products = [
     },
     {
         _id: "aaabu",
+        colors: [
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+            { name: "Coral", hex: "#ee927f" },
+        ],
         name: "Kid Tapered Slim Fit Trouser",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 300,
@@ -683,6 +898,11 @@ export const products = [
     },
     {
         _id: "aaabv",
+        colors: [
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+        ],
         name: "Men Slim Fit Relaxed Denim Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 330,
@@ -695,6 +915,11 @@ export const products = [
     },
     {
         _id: "aaabw",
+        colors: [
+            { name: "Coral", hex: "#ee927f" },
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+        ],
         name: "Kid Tapered Slim Fit Trouser",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 310,
@@ -707,6 +932,11 @@ export const products = [
     },
     {
         _id: "aaabx",
+        colors: [
+            { name: "Sky Blue", hex: "#83b6d2" },
+            { name: "Lilac", hex: "#b79cc9" },
+            { name: "Mint", hex: "#8ec7ad" },
+        ],
         name: "Kid Tapered Slim Fit Trouser",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 340,
@@ -718,6 +948,11 @@ export const products = [
     },
     {
         _id: "aaaby",
+        colors: [
+            { name: "Sage", hex: "#9eaa91" },
+            { name: "Cream", hex: "#eadfc9" },
+            { name: "Blush Pink", hex: "#d991a8" },
+        ],
         name: "Women Zip-Front Relaxed Fit Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 320,
@@ -730,6 +965,11 @@ export const products = [
     },
     {
         _id: "aaabz",
+        colors: [
+            { name: "Sand", hex: "#c9b89b" },
+            { name: "Navy", hex: "#344c68" },
+            { name: "Charcoal", hex: "#4b4b4b" },
+        ],
         name: "Men Slim Fit Relaxed Denim Jacket",
         description: "A lightweight, usually knitted, pullover shirt, close-fitting and with a round neckline and short sleeves, worn as an undershirt or outer garment.",
         price: 350,
@@ -741,12 +981,4 @@ export const products = [
         bestseller: false
     }
 
-].map((product, index) => {
-    const palette = colorPalettes[product.category] ?? colorPalettes.Women;
-    const start = index % palette.length;
-
-    return {
-        ...product,
-        colors: Array.from({ length: 3 }, (_, colorIndex) => palette[(start + colorIndex) % palette.length]),
-    };
-})
+]

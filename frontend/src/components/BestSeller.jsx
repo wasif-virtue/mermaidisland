@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ShopContext } from '../context/ShopContext'
 import Title from './Title'
@@ -6,7 +6,11 @@ import ProductItem from './ProductItem'
 
 const BestSeller = () => {
   const { products } = React.useContext(ShopContext)
-  const bestSellers = products.filter((item) => item.bestseller).slice(0, 5)
+  const [bestSeller, setBestSeller] = useState([])
+  useEffect(()=>{
+    const bestProducts = products.filter((item)=>(item.bestseller));
+    setBestSeller(bestProducts.slice(0,5));
+  }, [products])
 
   return (
     <section className="pb-16 pt-6 sm:pb-20 sm:pt-8">
@@ -26,7 +30,7 @@ const BestSeller = () => {
       </div>
 
       <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-4 xl:grid-cols-5 xl:gap-x-6">
-        {bestSellers.map((item) => (
+        {bestSeller.map((item) => (
           <ProductItem
             key={item._id}
             id={item._id}

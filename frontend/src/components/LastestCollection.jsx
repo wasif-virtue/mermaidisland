@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ShopContext } from '../context/ShopContext'
 import Title from './Title'
@@ -6,7 +6,12 @@ import ProductItem from './ProductItem'
 
 const LastestCollection = () => {
   const { products } = React.useContext(ShopContext)
-  const latestProducts = products.slice(0, 10)
+  const [latestProducts, setLatestProducts] = useState([]);
+  useEffect(()=>{
+
+     setLatestProducts(products.slice(0, 10))
+    
+  },[products])
 
   return (
     <section className="py-14 sm:py-20">

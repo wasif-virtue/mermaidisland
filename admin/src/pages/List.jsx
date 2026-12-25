@@ -68,7 +68,7 @@ const List = ({token}) => {
               <p>{item.name}</p>
               <p>{item.category}</p>
               <p>{currency}{item.price}</p>
-              <p onClick={()=>removeProduct(item._id)} className='text-right md:text-center cursor-pointer text-lg '>X</p>
+              <p onClick={()=>removeProduct(item._id)} className='text-right md:text-center cursor-pointer rounded-full text-lg bg-red-600 text-white font-extrabold '>X</p>
             </div>
           ))
         }
